@@ -1,0 +1,149 @@
+<html>
+<head>
+    <title>Kids Learning Zone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌈 Kids Learning Zone</div>
+        <p>Learn Something New Every Day!</p>
+    </header>
+
+    <nav>
+        <button onclick="showPage('home')">🏠 Home</button>
+        <button onclick="showPage('alphabet')">🔤 Alphabets</button>
+        <button onclick="showPage('numbers')">🔢 Numbers</button>
+        <button onclick="showPage('pictures')">🖼️ Pictures</button>
+        <button onclick="showPage('quiz')">🧠 Quiz</button>
+    </nav>
+
+    <main>
+
+        <!-- HOME PAGE -->
+        <section id="home" class="page active">
+            <div class="welcome">
+                <h2>Welcome, Little Learner! 🎉</h2>
+                <p>Choose an activity and start learning with fun.</p>
+            </div>
+
+            <div class="home-cards">
+
+                <div class="card alphabet-card" onclick="showPage('alphabet')">
+                    <div class="card-icon">🔤</div>
+                    <h3>Alphabets</h3>
+                    <p>Learn letters from A to Z.</p>
+                    <span>Start Learning →</span>
+                </div>
+
+                <div class="card number-card" onclick="showPage('numbers')">
+                    <div class="card-icon">🔢</div>
+                    <h3>Numbers</h3>
+                    <p>Learn numbers from 1 to 100.</p>
+                    <span>Start Learning →</span>
+                </div>
+
+                <div class="card picture-card" onclick="showPage('pictures')">
+                    <div class="card-icon">🖼️</div>
+                    <h3>Picture Learning</h3>
+                    <p>Identify animals, fruits and objects.</p>
+                    <span>Start Learning →</span>
+                </div>
+
+                <div class="card quiz-card" onclick="showPage('quiz')">
+                    <div class="card-icon">🧠</div>
+                    <h3>Fun Quiz</h3>
+                    <p>Answer questions and test yourself.</p>
+                    <span>Play Quiz →</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ALPHABET PAGE -->
+        <section id="alphabet" class="page">
+            <h2>🔤 Learn Alphabets</h2>
+            <p class="subtitle">Click any letter to hear its sound and example word.</p>
+
+            <div id="alphabetGrid" class="alphabet-grid"></div>
+
+            <div id="letterInfo" class="info-box">
+                Select a letter to learn!
+            </div>
+
+            <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+        </section>
+
+        <!-- NUMBERS PAGE -->
+        <section id="numbers" class="page">
+            <h2>🔢 Learn Numbers</h2>
+            <p class="subtitle">Click any number to hear its name.</p>
+
+            <div class="number-controls">
+                <button onclick="showNumbers(1)">1–20</button>
+                <button onclick="showNumbers(21)">21–40</button>
+                <button onclick="showNumbers(41)">41–60</button>
+                <button onclick="showNumbers(61)">61–80</button>
+                <button onclick="showNumbers(81)">81–100</button>
+            </div>
+
+            <div id="numberGrid" class="number-grid"></div>
+
+            <div id="numberInfo" class="info-box">
+                Select a number to learn!
+            </div>
+
+            <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+        </section>
+
+        <!-- PICTURE PAGE -->
+        <section id="pictures" class="page">
+            <h2>🖼️ Picture Learning</h2>
+            <p class="subtitle">Look at the picture and choose its correct name.</p>
+
+            <div class="picture-box">
+                <div id="pictureEmoji">🍎</div>
+                <h3>What is this?</h3>
+                <div id="pictureOptions" class="options"></div>
+                <p id="pictureResult"></p>
+                <button onclick="nextPicture()">Next Picture →</button>
+            </div>
+
+            <p class="score-text">Your Score: <span id="pictureScore">0</span></p>
+
+            <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+        </section>
+
+        <!-- QUIZ PAGE -->
+        <section id="quiz" class="page">
+            <h2>🧠 Fun Quiz</h2>
+            <p class="subtitle">Choose the correct answer.</p>
+
+            <div class="quiz-box">
+                <p id="questionNumber">Question 1 of 10</p>
+                <h3 id="quizQuestion"></h3>
+
+                <div id="quizOptions" class="options"></div>
+
+                <p id="quizResult"></p>
+
+                <button id="nextQuestionBtn" onclick="nextQuestion()">
+                    Next Question →
+                </button>
+            </div>
+
+            <p class="score-text">Your Score: <span id="quizScore">0</span></p>
+
+            <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with ❤️ for Little Learners</p>
+        <p>Kids Learning Zone © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
